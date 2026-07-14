@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="description" content="SiGMa HUB — SiG ツールコレクションの入り口" />
+  <title>SiGMa HUB</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050505'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' fill='%23ffffff' text-anchor='middle'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050505;
+      --bg-2: #0c0c0c;
+      --line: rgba(255,255,255,0.10);
+      --line-dim: rgba(255,255,255,0.05);
+      --text: #f4f4f2;
+      --text-2: rgba(244,244,242,0.62);
+      --text-3: rgba(244,244,242,0.34);
+      --live: #38e07b;
+      --font-display: 'Archivo', 'Zen Kaku Gothic New', sans-serif;
+      --font-body: 'Zen Kaku Gothic New', 'Archivo', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: #fff; color: #000; }
+
+    /* ── Atmosphere ── */
+    .grid-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(var(--line-dim) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line-dim) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 120% 90% at 50% 0%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 120% 90% at 50% 0%, #000 40%, transparent 100%);
+    }
+    .sigma-watermark {
+      position: fixed; z-index: 0; pointer-events: none; user-select: none;
+      right: -4vw; top: 4vh;
+      font-family: var(--font-display); font-weight: 100; font-stretch: 62%;
+      font-size: min(78vh, 62vw); line-height: 0.9;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.07);
+      animation: drift 26s ease-in-out infinite alternate;
+    }
+    @keyframes drift { from { transform: translateY(0) } to { transform: translateY(-3vh) } }
+    .noise {
+      position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0.5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .page { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px) 0; display: flex; flex-direction: column; min-height: 100dvh; }
+
+    /* ── Reveal ── */
+    .reveal { opacity: 0; transform: translateY(18px); animation: rise 0.7s cubic-bezier(0.22,1,0.36,1) forwards; }
+    @keyframes rise { to { opacity: 1; transform: translateY(0) } }
+
+    /* ── Header ── */
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 26px 0; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      width: 40px; height: 40px; border: 1px solid var(--text); display: grid; place-items: center;
+      font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1;
+      transition: background 0.25s, color 0.25s;
+    }
+    .brand:hover .brand-mark { background: var(--text); color: var(--bg); }
+    .brand-name { font-family: var(--font-display); font-weight: 800; font-stretch: 115%; font-size: 17px; letter-spacing: 0.08em; }
+    .brand-sub { font-family: var(--font-mono); font-size: 10px; color: var(--text-3); letter-spacing: 0.22em; margin-top: 2px; }
+    .header-meta { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); letter-spacing: 0.12em; text-align: right; }
+    .header-meta .dot { color: var(--live); }
+
+    /* ── Hero ── */
+    .hero { padding: clamp(56px, 11vh, 120px) 0 clamp(40px, 7vh, 80px); }
+    .hero-kicker {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.3em; color: var(--text-2);
+      display: flex; align-items: center; gap: 14px; margin-bottom: 26px;
+      animation-delay: 0.05s;
+    }
+    .hero-kicker::before { content: ''; width: 44px; height: 1px; background: var(--text-2); }
+    h1 {
+      font-family: var(--font-display); font-weight: 850; font-stretch: 120%;
+      font-size: clamp(52px, 11vw, 128px); line-height: 0.94; letter-spacing: -0.02em;
+      text-transform: uppercase; animation-delay: 0.12s;
+    }
+    h1 .sigma { font-weight: 200; font-stretch: 70%; }
+    .hero-desc {
+      margin-top: 30px; max-width: 30em; color: var(--text-2);
+      font-size: 14px; line-height: 2; letter-spacing: 0.04em; animation-delay: 0.22s;
+    }
+
+    /* ── Tool index ── */
+    .index-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      border-bottom: 1px solid var(--line); padding-bottom: 12px; animation-delay: 0.3s;
+    }
+    .index-title { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.3em; color: var(--text-2); }
+    .index-count { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); letter-spacing: 0.12em; }
+
+    .tool {
+      display: grid; align-items: center; gap: 8px 28px;
+      grid-template-columns: 56px 1fr auto;
+      padding: 34px 8px; border-bottom: 1px solid var(--line);
+      position: relative; overflow: hidden; cursor: pointer;
+    }
+    .tool::after {
+      content: ''; position: absolute; inset: 0; background: var(--text);
+      transform: scaleY(0); transform-origin: bottom; transition: transform 0.34s cubic-bezier(0.22,1,0.36,1);
+      z-index: 0;
+    }
+    .tool:hover::after, .tool:focus-within::after { transform: scaleY(1); }
+    .tool > * { position: relative; z-index: 1; transition: color 0.2s; }
+    .tool:hover > *, .tool:focus-within > * { color: #050505; }
+
+    .tool-no { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); letter-spacing: 0.1em; align-self: start; padding-top: 8px; }
+    .tool-name {
+      font-family: var(--font-display); font-weight: 800; font-stretch: 112%;
+      font-size: clamp(24px, 4.4vw, 40px); letter-spacing: -0.01em; line-height: 1.1;
+    }
+    .tool-desc { color: var(--text-2); font-size: 13px; line-height: 1.9; letter-spacing: 0.03em; max-width: 34em; margin-top: 8px; }
+    .tool:hover .tool-desc, .tool:focus-within .tool-desc,
+    .tool:hover .tool-no, .tool:focus-within .tool-no,
+    .tool:hover .tool-tags, .tool:focus-within .tool-tags { color: rgba(5,5,5,0.65); }
+    .tool-tags { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; color: var(--text-3); }
+    .tag {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em;
+      border: 1px solid currentColor; padding: 4px 10px; border-radius: 100px;
+    }
+    .tool-side { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+    .tool-status { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em; color: var(--text-2); }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--live); box-shadow: 0 0 10px var(--live); animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: 0.35 } }
+    .tool-arrow {
+      font-family: var(--font-display); font-weight: 300; font-size: 34px; line-height: 1;
+      transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
+    }
+    .tool:hover .tool-arrow, .tool:focus-within .tool-arrow { transform: translateX(8px); }
+    .tool-sublink {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em;
+      border-bottom: 1px solid currentColor; padding-bottom: 2px; opacity: 0.7;
+    }
+    .tool-sublink:hover { opacity: 1; }
+    .tool-main-link::before { content: ''; position: absolute; inset: 0; z-index: 2; }
+
+    .tool--soon { cursor: default; }
+    .tool--soon::after { display: none; }
+    .tool--soon .tool-name { color: var(--text-3); font-weight: 300; }
+    .tool--soon .tool-no, .tool--soon .tool-desc { color: var(--text-3); }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: auto; padding: 40px 0 34px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; color: var(--text-3);
+    }
+    footer .sigma-small { font-size: 14px; }
+
+    @media (max-width: 640px) {
+      .tool { grid-template-columns: 1fr; padding: 28px 4px; }
+      .tool-no { padding-top: 0; }
+      .tool-side { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; margin-top: 12px; }
+      .sigma-watermark { right: -18vw; top: auto; bottom: -6vh; font-size: 70vw; }
+      .header-meta { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .sigma-watermark, .status-dot { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="sigma-watermark" aria-hidden="true">Σ</div>
+  <div class="noise"></div>
+
+  <div class="page">
+    <header class="reveal">
+      <a class="brand" href="./">
+        <span class="brand-mark">Σ</span>
+        <span>
+          <span class="brand-name">SiGMa HUB</span>
+          <div class="brand-sub">TOOL COLLECTION</div>
+        </span>
+      </a>
+      <div class="header-meta">
+        <span class="dot">●</span> ALL SYSTEMS LIVE<br />
+        <span id="today"></span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="hero-kicker reveal">SUM OF ALL TOOLS</p>
+      <h1 class="reveal">SiGMa<br /><span class="sigma">Σ</span> HUB</h1>
+      <p class="hero-desc reveal">
+        SiG シリーズの公開ツールを、ここにひとつずつ集めていく。
+        すべてブラウザだけで動く。インストール不要、URL を知っていれば誰でも使える。
+      </p>
+    </section>
+
+    <section>
+      <div class="index-head reveal">
+        <span class="index-title">INDEX / TOOLS</span>
+        <span class="index-count" id="tool-count"></span>
+      </div>
+      <div id="tools"></div>
+    </section>
+
+    <footer>
+      <span><span class="sigma-small">Σ</span>&nbsp; SiGMa HUB — © 2026</span>
+      <span>BUILT WITH INTENT / NO TRACKING</span>
+    </footer>
+  </div>
+
+  <script>
+    // ツールを追加するときはこの配列にオブジェクトを1つ足すだけ
+    const TOOLS = [
+      {
+        name: 'SiG GANTT Scheduler',
+        desc: 'ガントチャートでタスクとスケジュールを管理する共有ツール。親子タスク・依存線・クリティカルパス・担当者ビューに対応。URL を開いた全員が同じチャートを見て編集できる。',
+        url: 'https://gantt-public.vercel.app/',
+        viewUrl: 'https://gantt-public.vercel.app/view',
+        tags: ['SCHEDULE', 'GANTT', 'SHARED'],
+        status: 'LIVE',
+      },
+      // 例:
+      // { name: 'SiG NEXT TOOL', desc: '説明', url: 'https://...', tags: ['TAG'], status: 'LIVE' },
+    ];
+
+    const container = document.getElementById('tools');
+    TOOLS.forEach((t, i) => {
+      const no = String(i + 1).padStart(2, '0');
+      const el = document.createElement('article');
+      el.className = 'tool reveal';
+      el.style.animationDelay = (0.38 + i * 0.1) + 's';
+      el.innerHTML = `
+        <div class="tool-no">${no}</div>
+        <div>
+          <a class="tool-main-link" href="${t.url}" aria-label="${t.name} を開く">
+            <h2 class="tool-name">${t.name}</h2>
+          </a>
+          <p class="tool-desc">${t.desc}</p>
+          <div class="tool-tags">${t.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}</div>
+        </div>
+        <div class="tool-side">
+          <span class="tool-status"><span class="status-dot"></span>${t.status}</span>
+          <span class="tool-arrow" aria-hidden="true">→</span>
+          ${t.viewUrl ? `<a class="tool-sublink" href="${t.viewUrl}">VIEW ONLY ↗</a>` : ''}
+        </div>`;
+      container.appendChild(el);
+    });
+
+    // 準備中スロット
+    const soon = document.createElement('article');
+    soon.className = 'tool tool--soon reveal';
+    soon.style.animationDelay = (0.38 + TOOLS.length * 0.1) + 's';
+    soon.innerHTML = `
+      <div class="tool-no">${String(TOOLS.length + 1).padStart(2, '0')}</div>
+      <div>
+        <h2 class="tool-name">NEXT TOOL</h2>
+        <p class="tool-desc">次のツールを準備中。</p>
+      </div>
+      <div class="tool-side">
+        <span class="tool-status" style="color:var(--text-3)">SOON</span>
+      </div>`;
+    container.appendChild(soon);
+
+    document.getElementById('tool-count').textContent = `Σ = ${TOOLS.length} LIVE`;
+    const d = new Date();
+    document.getElementById('today').textContent =
+      `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+  </script>
+</body>
+</html>
