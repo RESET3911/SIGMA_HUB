@@ -25,4 +25,4 @@ SiG シリーズの公開ツールを集めるランチャーページ。
 
 | # | ツール | URL |
 |---|--------|-----|
-| 01 | SiG GANTT Scheduler | https://gantt-public.vercel.app/ |
+| 01 | SiG GANTT Scheduler（閲覧専用） | https://gantt-public.vercel.app/view |
