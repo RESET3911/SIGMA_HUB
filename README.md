@@ -26,3 +26,4 @@ SiG シリーズの公開ツールを集めるランチャーページ。
 | # | ツール | URL |
 |---|--------|-----|
 | 01 | SiG GANTT Scheduler（閲覧専用） | https://gantt-public.vercel.app/view |
+| 02 | SiG INVOICE FORM（提出トークン制） | https://sigma-invoice.vercel.app/ |
