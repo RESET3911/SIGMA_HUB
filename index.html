@@ -209,6 +209,14 @@
       <div id="tools"></div>
     </section>
 
+    <section style="margin-top: 64px;">
+      <div class="index-head reveal">
+        <span class="index-title">INDEX / DOCS</span>
+        <span class="index-count" id="doc-count"></span>
+      </div>
+      <div id="docs"></div>
+    </section>
+
     <footer>
       <span><span class="sigma-small">Σ</span>&nbsp; SiGMa HUB — © 2026</span>
       <span>BUILT WITH INTENT / NO TRACKING</span>
@@ -275,6 +283,48 @@
     container.appendChild(soon);
 
     document.getElementById('tool-count').textContent = `Σ = ${TOOLS.length} LIVE`;
+
+    // ドキュメント置き場。追加するときはこの配列にオブジェクトを1つ足すだけ
+    const DOCS = [
+      {
+        name: 'SiG_Dailies ハンドブック',
+        desc: 'VFXレビュー制度の運用ルール。2段階Dailies（Lead → SV）・判定基準・ノート規約・グラウンドルール。',
+        url: './docs/dailies-handbook.html',
+        pdfUrl: './docs/SiG_Dailies_Handbook.pdf',
+        tags: ['DAILIES', 'PROTOCOL'],
+      },
+      {
+        name: 'SiG_Dailies 操作マニュアル',
+        desc: 'レビューツールの使い方。初回ログイン・提出・セッション進行・枠管理・権限表・FAQ。',
+        url: './docs/dailies-manual.html',
+        pdfUrl: './docs/SiG_Dailies_Manual.pdf',
+        tags: ['DAILIES', 'MANUAL'],
+      },
+    ];
+
+    const docsContainer = document.getElementById('docs');
+    DOCS.forEach((d2, i) => {
+      const no = 'D' + String(i + 1).padStart(2, '0');
+      const el = document.createElement('article');
+      el.className = 'tool reveal';
+      el.style.animationDelay = (0.48 + (TOOLS.length + i) * 0.1) + 's';
+      el.innerHTML = `
+        <div class="tool-no">${no}</div>
+        <div>
+          <a class="tool-main-link" href="${d2.url}" aria-label="${d2.name} を開く">
+            <h2 class="tool-name">${d2.name}</h2>
+          </a>
+          <p class="tool-desc">${d2.desc}</p>
+          <div class="tool-tags">${d2.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}</div>
+        </div>
+        <div class="tool-side">
+          <span class="tool-status">DOC</span>
+          <span class="tool-arrow" aria-hidden="true">→</span>
+          ${d2.pdfUrl ? `<a class="tool-sublink" href="${d2.pdfUrl}" download>PDF ↓</a>` : ''}
+        </div>`;
+      docsContainer.appendChild(el);
+    });
+    document.getElementById('doc-count').textContent = `${DOCS.length} FILES`;
     const d = new Date();
     document.getElementById('today').textContent =
       `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;

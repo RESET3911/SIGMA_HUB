@@ -27,3 +27,15 @@ SiG シリーズの公開ツールを集めるランチャーページ。
 |---|--------|-----|
 | 01 | SiG GANTT Scheduler（閲覧専用） | https://gantt-public.vercel.app/view |
 | 02 | SiG INVOICE FORM（提出トークン制） | https://sigma-invoice.vercel.app/ |
+
+## ドキュメント置き場（`docs/`）
+
+`index.html` の `DOCS` 配列 + `docs/` フォルダのファイルで管理。HTML版とPDF版を並置する。
+
+| # | ドキュメント | ファイル |
+|---|---|---|
+| D01 | SiG_Dailies ハンドブック（制度） | `docs/dailies-handbook.html` / `SiG_Dailies_Handbook.pdf` |
+| D02 | SiG_Dailies 操作マニュアル | `docs/dailies-manual.html` / `SiG_Dailies_Manual.pdf` |
+
+※ 原稿のマスターは `_Claude/DAILIES/docs/` にある。改訂したらそちらを編集し、
+ここへコピーし直して（HTMLはdoctypeラップ済みなので上書きに注意）`vercel --prod` で再デプロイ。

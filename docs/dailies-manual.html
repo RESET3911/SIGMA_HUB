@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0e14'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' fill='%23d98a3c' text-anchor='middle'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
+<title>SiG_Dailies 操作マニュアル</title>
+<style>
+  /* ハンドブックと同じレビュールーム・ダークの意匠（bare :root = dark） */
+  :root {
+    --page: #0b0e14;
+    --panel: #141926;
+    --panel-hi: #1a2133;
+    --line: #253048;
+    --ink: #e9edf5;
+    --sub: #94a1ba;
+    --faint: #5e6a83;
+    --accent: #d98a3c;
+    --accent-dim: rgba(217, 138, 60, .14);
+    --ok: #3ddc97;
+    --retake: #ff8598;
+    --cbb: #eab94d;
+    --hold: #8b93a8;
+    --lead: #b3a9f7;
+    --chip-ok: rgba(61, 220, 151, .14);
+    --chip-retake: rgba(255, 133, 152, .14);
+    --chip-cbb: rgba(234, 185, 77, .14);
+    --chip-hold: rgba(139, 147, 168, .16);
+    --chip-lead: rgba(179, 169, 247, .14);
+    --chip-accent: rgba(217, 138, 60, .14);
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --page: #f2f4f9; --panel: #ffffff; --panel-hi: #e9edf5; --line: #d5dbe8;
+      --ink: #1a2230; --sub: #4c5a72; --faint: #8a97ad;
+      --accent: #b25a17; --accent-dim: rgba(178, 90, 23, .10);
+      --ok: #148f5c; --retake: #c9455f; --cbb: #9a7413; --hold: #66718a; --lead: #6a5cc9;
+      --chip-ok: rgba(20, 143, 92, .10); --chip-retake: rgba(201, 69, 95, .10);
+      --chip-cbb: rgba(154, 116, 19, .12); --chip-hold: rgba(102, 113, 138, .12);
+      --chip-lead: rgba(106, 92, 201, .10); --chip-accent: rgba(178, 90, 23, .10);
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --page: #f2f4f9; --panel: #ffffff; --panel-hi: #e9edf5; --line: #d5dbe8;
+    --ink: #1a2230; --sub: #4c5a72; --faint: #8a97ad;
+    --accent: #b25a17; --accent-dim: rgba(178, 90, 23, .10);
+    --ok: #148f5c; --retake: #c9455f; --cbb: #9a7413; --hold: #66718a; --lead: #6a5cc9;
+    --chip-ok: rgba(20, 143, 92, .10); --chip-retake: rgba(201, 69, 95, .10);
+    --chip-cbb: rgba(154, 116, 19, .12); --chip-hold: rgba(102, 113, 138, .12);
+    --chip-lead: rgba(106, 92, 201, .10); --chip-accent: rgba(178, 90, 23, .10);
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: "IBM Plex Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+    font-size: 15px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: "IBM Plex Mono", "IBM Plex Sans JP", monospace; }
+  main { max-width: 720px; margin: 0 auto; padding: 0 24px 96px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  header { padding: 72px 0 36px; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
+  .slate {
+    font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .18em;
+    color: var(--accent); text-transform: uppercase; margin: 0 0 14px;
+  }
+  h1 {
+    font-family: "IBM Plex Mono", "IBM Plex Sans JP", monospace;
+    font-size: clamp(26px, 5vw, 36px); font-weight: 700; line-height: 1.3;
+    letter-spacing: .02em; margin: 0 0 14px; text-wrap: balance;
+  }
+  .lede { color: var(--sub); margin: 0; max-width: 42em; }
+  .lede .url { font-family: "IBM Plex Mono", monospace; color: var(--accent); font-weight: 600; }
+
+  /* 目次 */
+  nav.toc {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 20px; margin-bottom: 48px;
+  }
+  nav.toc p {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .2em;
+    color: var(--faint); text-transform: uppercase; margin: 0 0 8px;
+  }
+  nav.toc ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 32px; }
+  nav.toc li { font-size: 14px; padding: 2px 0; break-inside: avoid; }
+  @media (max-width: 560px) { nav.toc ol { columns: 1; } }
+
+  section { margin-bottom: 56px; scroll-margin-top: 24px; }
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px;
+  }
+  .eyebrow.lead-c { color: var(--lead); }
+  .eyebrow.ok-c { color: var(--ok); }
+  h2 { font-size: 21px; font-weight: 700; margin: 0 0 16px; text-wrap: balance; }
+  h3 { font-size: 16px; font-weight: 600; margin: 26px 0 8px; }
+  p { margin: 0 0 14px; }
+  strong { font-weight: 600; }
+  em { font-style: normal; color: var(--accent); font-weight: 600; }
+
+  /* UI要素の表記 */
+  .ui {
+    display: inline-block; font-size: 13px; font-weight: 600;
+    background: var(--panel-hi); border: 1px solid var(--line); border-radius: 6px;
+    padding: 0 8px; white-space: nowrap;
+  }
+  .tab { color: var(--accent); }
+  code {
+    font-family: "IBM Plex Mono", monospace; font-size: 13px;
+    background: var(--panel-hi); border-radius: 4px; padding: 1px 6px;
+  }
+
+  /* 手順リスト */
+  ol.steps { margin: 0 0 14px; padding-left: 0; list-style: none; counter-reset: step; }
+  ol.steps > li {
+    position: relative; padding: 9px 0 9px 40px; border-top: 1px solid var(--line);
+    counter-increment: step;
+  }
+  ol.steps > li:last-child { border-bottom: 1px solid var(--line); }
+  ol.steps > li::before {
+    content: counter(step);
+    position: absolute; left: 4px; top: 11px;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--accent-dim); color: var(--accent);
+    font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  ol.steps .why { display: block; font-size: 13px; color: var(--sub); }
+
+  ul.rules { margin: 0 0 14px; padding-left: 0; list-style: none; }
+  ul.rules li { position: relative; padding: 8px 0 8px 22px; border-top: 1px solid var(--line); }
+  ul.rules li:last-child { border-bottom: 1px solid var(--line); }
+  ul.rules li::before { content: "▸"; position: absolute; left: 2px; color: var(--accent); font-size: 12px; top: 11px; }
+
+  .note {
+    background: var(--accent-dim); border-radius: 10px; padding: 14px 18px;
+    font-size: 14px; margin: 16px 0;
+  }
+  .note b { color: var(--accent); }
+  .warn { background: var(--chip-cbb); }
+  .warn b { color: var(--cbb); }
+
+  /* チップ */
+  .chip {
+    display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 12px;
+    font-weight: 700; padding: 2px 10px; border-radius: 6px; letter-spacing: .05em;
+    vertical-align: 1px; white-space: nowrap;
+  }
+  .chip.ok { color: var(--ok); background: var(--chip-ok); }
+  .chip.retake { color: var(--retake); background: var(--chip-retake); }
+  .chip.cbb { color: var(--cbb); background: var(--chip-cbb); }
+  .chip.hold { color: var(--hold); background: var(--chip-hold); }
+  .chip.lead { color: var(--lead); background: var(--chip-lead); }
+  .chip.sv { color: var(--accent); background: var(--chip-accent); }
+
+  /* 表 */
+  .table-wrap { overflow-x: auto; margin: 8px 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 9px 12px 9px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 1px solid var(--line); }
+  th {
+    font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+    color: var(--accent); white-space: nowrap;
+  }
+  thead th { color: var(--faint); border-top: none; }
+  td { color: var(--sub); }
+  td.y { color: var(--ok); font-weight: 700; text-align: center; }
+  td.n { color: var(--faint); text-align: center; }
+  th.c, td.c { text-align: center; }
+
+  /* FAQ */
+  .faq dt { font-weight: 600; margin-top: 18px; }
+  .faq dt::before { content: "Q. "; color: var(--accent); font-family: "IBM Plex Mono", monospace; font-weight: 700; }
+  .faq dd { margin: 4px 0 0; color: var(--sub); font-size: 14px; }
+  .faq dd::before { content: "A. "; color: var(--faint); font-family: "IBM Plex Mono", monospace; font-weight: 700; }
+
+  footer {
+    border-top: 1px solid var(--line); padding-top: 20px; font-size: 12.5px;
+    color: var(--faint); font-family: "IBM Plex Mono", monospace; letter-spacing: .06em;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    header { animation: rise .5s cubic-bezier(.2,.8,.3,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  }
+
+  /* ===== 印刷 / PDF（常にライトパレットで出力） ===== */
+  @page { margin: 14mm; }
+  @media print {
+    :root {
+      --page: #ffffff; --panel: #f5f6fa; --panel-hi: #eceef4; --line: #d5dbe8;
+      --ink: #1a2230; --sub: #4c5a72; --faint: #8a97ad;
+      --accent: #b25a17; --accent-dim: rgba(178, 90, 23, .10);
+      --ok: #148f5c; --retake: #c9455f; --cbb: #9a7413; --hold: #66718a; --lead: #6a5cc9;
+      --chip-ok: rgba(20, 143, 92, .10); --chip-retake: rgba(201, 69, 95, .10);
+      --chip-cbb: rgba(154, 116, 19, .12); --chip-hold: rgba(102, 113, 138, .12);
+      --chip-lead: rgba(106, 92, 201, .10); --chip-accent: rgba(178, 90, 23, .10);
+    }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    header { padding-top: 4mm; animation: none; }
+    main { max-width: none; padding: 0; }
+    h2, h3 { break-after: avoid; }
+    section { margin-bottom: 36px; }
+    .duo-card, .note, ol.steps > li, ul.rules li, tr, .faq dt, nav.toc { break-inside: avoid; }
+    .faq dt { break-after: avoid; }
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<main>
+  <header>
+    <p class="slate">SiG VFX Team · User Manual · v1.0</p>
+    <h1>SiG_Dailies<br>操作マニュアル</h1>
+    <p class="lede">
+      レビューツール <span class="url">https://sig-dailies.web.app</span> の使い方。
+      制度そのもの（判定基準・タイムライン・グラウンドルール）は
+      <strong>Dailiesハンドブック</strong>を参照。このマニュアルは「画面のどこを押すか」に絞る。
+    </p>
+  </header>
+
+  <nav class="toc">
+    <p>Contents</p>
+    <ol>
+      <li><a href="#start">はじめての利用（全員）</a></li>
+      <li><a href="#screen">画面の見かた</a></li>
+      <li><a href="#artist">提出する・リテイクを消化する</a></li>
+      <li><a href="#run">セッションを進行する（Lead / SV）</a></li>
+      <li><a href="#track">枠とスケジュールの管理</a></li>
+      <li><a href="#admin">管理（SVのみ）</a></li>
+      <li><a href="#perm">権限早見表</a></li>
+      <li><a href="#faq">FAQ / 困ったとき</a></li>
+    </ol>
+  </nav>
+
+  <section id="start">
+    <p class="eyebrow">Getting Started</p>
+    <h2>はじめての利用（全員）</h2>
+    <ol class="steps">
+      <li><strong>https://sig-dailies.web.app</strong> を開き、<span class="ui">Google でログイン</span>を押して会社で使うGoogleアカウントを選ぶ。</li>
+      <li>「承認待ち」画面になったら、そのまま待つ。<span class="why">スーパーバイザーが承認すると画面は自動で切り替わる（リロード不要）。急ぎならDiscordでSVに一声。</span></li>
+      <li>ログインできたら、自分の<strong>DiscordユーザーID</strong>をSVに伝えて登録してもらう。<span class="why">Discordの設定→詳細設定→開発者モードをON → 自分のアイコンを右クリック→「ユーザーIDをコピー」。登録すると自分宛のノートやリテイクが@メンションで届く。</span></li>
+    </ol>
+    <div class="note">
+      <b>動作環境:</b> PC・スマホのブラウザ（Chrome推奨）。インストール不要。データは全員共通のクラウドDBにリアルタイム同期される。
+      <b>お試しは</b> <code>https://sig-dailies.web.app/?demo</code> — ログイン不要のサンプルデータで、何を触っても本番に影響しない。
+    </div>
+  </section>
+
+  <section id="screen">
+    <p class="eyebrow">Layout</p>
+    <h2>画面の見かた</h2>
+    <p>
+      ヘッダー左から: ロゴ /
+      <strong>案件セレクタ</strong>（<code>KAIJU</code> など。以降のタブはすべて選択中の案件のデータになる）/
+      タブ / 自分の名前とロール。
+    </p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>提出</th><td>Dailiesに出すバージョンを登録する</td></tr>
+        <tr><th>レビュー</th><td>セッションの進行画面。開催中は全員の画面が同期する</td></tr>
+        <tr><th>リテイク</th><td>自分に振られたノートの一覧と消化</td></tr>
+        <tr><th>ボード</th><td>案件全体のショット×ステータス一覧（誰でも見られる）</td></tr>
+        <tr><th>履歴</th><td>ショットコード検索で過去バージョンとノートを遡る</td></tr>
+        <tr><th>枠設定</th><td>Dailies枠のスケジュール管理（アーティストには表示されない）</td></tr>
+        <tr><th>メンバー</th><td>メンバー承認・ロール設定（SVのみ表示）</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="artist">
+    <p class="eyebrow">For Artists</p>
+    <h2>提出する・リテイクを消化する</h2>
+
+    <h3>バージョンを提出する</h3>
+    <ol class="steps">
+      <li><span class="ui tab">提出</span>タブで<strong>枠</strong>（自分のSequenceのLead Dailies）と<strong>開催日</strong>を選ぶ。<span class="why">開催日は枠のスケジュールから自動で候補が出る。締切（開催前日17:00）を過ぎたら次の回を選ぶ。</span></li>
+      <li>ショットコード・バージョン・<strong>NAS上のメディアパス</strong>を入力する。<span class="why">パスはエクスプローラーのアドレスバーからコピー（例: <code>\\NAS\JOB\...\SC010_C020_comp_v003.mov</code>）。バージョンは「3」と打てば「v003」に自動整形される。</span></li>
+      <li><strong>作業内容</strong>と<strong>見てほしい点</strong>を書いて<span class="ui">提出</span>。<span class="why">「見てほしい点」は必須文化。空提出はレビューする側の時間を奪う（ハンドブック参照）。</span></li>
+    </ol>
+    <p>間違えたら、キューの自分の行の<span class="ui">取下げ</span>で消して出し直せばよい（セッション開始前まで）。</p>
+    <div class="note warn">
+      <b>SVでリテイクになった後の再提出先:</b> 軽微な修正はSV枠に直接、方向性に関わる修正はLead枠に出す。迷ったらLeadに聞く。
+    </div>
+
+    <h3>レビューに参加する</h3>
+    <p>
+      開催時刻になったらMeet/Discordの通話に入り、<span class="ui tab">レビュー</span>タブを開く。
+      進行役がセッションを開始すると<strong>いまレビュー中のアイテムが全員の画面に自動で表示される</strong>。
+      手元で映像を確認したいときは<span class="ui">📋 パスをコピー</span>を押してRVやプレイヤーに貼る。
+      ノートは誰でもその場で追加できる（テキスト→Enter。優先度と担当者を選べる）。
+    </p>
+
+    <h3>リテイクを消化する</h3>
+    <ol class="steps">
+      <li><span class="ui tab">リテイク</span>タブを開く。自分の担当分が優先度順に並ぶ。<span class="why">アーティストは最初から「自分の担当のみ」フィルタがON。</span></li>
+      <li>作業を始めるとき<span class="ui">着手</span>を押す。<span class="why">MUSTが3営業日「未着手」のままだとコーディネーターから確認が入る。</span></li>
+      <li>直したら<span class="ui">修正済にする</span>。</li>
+      <li>修正版を提出タブから出す。<span class="why">そのショットの「修正済」ノートは提出と同時に自動でクローズされる。手動操作は不要。</span></li>
+    </ol>
+  </section>
+
+  <section id="run">
+    <p class="eyebrow lead-c">For Leads &amp; SV</p>
+    <h2>セッションを進行する（Lead / SV）</h2>
+    <p>進行の操作ができるのは<strong>枠のオーナー・コーディネーター・SV</strong>。それ以外の参加者には閲覧とノート追加だけが見える。</p>
+    <ol class="steps">
+      <li>開催前に<span class="ui tab">レビュー</span>タブで自分の枠を選び、キューを<span class="ui">↑</span><span class="ui">↓</span>で並べ替えておく。</li>
+      <li>開始時刻に<span class="ui">セッション開始</span>。<span class="why">枠がLIVEになり、先頭アイテムが全員に表示される。Discordにもキュー一覧付きで開始通知が飛ぶ。</span></li>
+      <li>講評しながらノートを入力する（テキスト→Enter。優先度MUST/SHOULD/NICE、担当者は提出者がデフォルト）。<span class="why">ノートは入力した瞬間に担当者のリテイクタブに載り、Discordに@メンション付きで飛ぶ。口頭だけの指示は残らないので必ずノートに。</span></li>
+      <li>判定ボタンを押す。押した瞬間に次のアイテムへ自動で進む。<span class="why">順番を変えたいときはキューの行をクリックすればそのアイテムにジャンプできる。</span></li>
+      <li>全件終わったら<span class="ui">セッション終了</span>。<span class="why">集計サマリーがDiscordに飛ぶ。間違えて閉じたら「再開」で戻せる。</span></li>
+    </ol>
+
+    <h3>判定ボタンの効果</h3>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th><span class="chip ok">Approve</span></th>
+          <td>Lead枠: <strong>Lead Approve</strong> → 送り先SV枠の次回キューに自動で積まれる。SV枠: <strong>Final Approve</strong> = ショット完了（本人に@メンション）</td>
+        </tr>
+        <tr>
+          <th><span class="chip retake">リテイク</span></th>
+          <td>担当者に@メンション通知。修正して同じ枠に再提出してもらう</td>
+        </tr>
+        <tr>
+          <th><span class="chip cbb">CBB</span></th>
+          <td>進行可。Lead枠ならSV枠にも自動で送られる（SV側に「Lead承認済/CBB」と表示）</td>
+        </tr>
+        <tr>
+          <th><span class="chip hold">保留</span></th>
+          <td><strong>同じ枠の次回開催に自動で持ち越される</strong>。「誰が何を確認するか」をノートに残してから押す</td>
+        </tr>
+      </table>
+    </div>
+    <p>
+      リテイクの棚卸しは<span class="ui tab">リテイク</span>タブ（全員分が見える）、
+      案件全体の進捗は<span class="ui tab">ボード</span>タブ
+      （ショット×ステータス・MUST残数・担当者別ノート・週間Approve数）で確認する。
+      対応しないと決めたノートは<span class="ui">クローズ</span>で閉じる（黙殺しない）。
+    </p>
+  </section>
+
+  <section id="track">
+    <p class="eyebrow lead-c">Tracks</p>
+    <h2>枠とスケジュールの管理</h2>
+    <p>Lead / SVは<span class="ui tab">枠設定</span>タブで自分の枠を管理する（コーディネーター・SVは全枠を編集可）。</p>
+    <ol class="steps">
+      <li><span class="ui">+ 新しい枠を作成</span> → 名前（例: <code>SEQ030 Lead Dailies</code>）・ステージ（LEAD / SV）・オーナーを設定。</li>
+      <li><strong>開催曜日</strong>をタップで選び、開催時刻を入れる。</li>
+      <li>Lead枠は<strong>「Approve後の送り先SV枠」</strong>を必ず指定する。<span class="why">未設定だとLead Approveを押してもSVキューに積まれない（レビュー画面に⚠警告が出る）。</span></li>
+      <li>祝日や休みは<strong>休止日</strong>に、納品前の臨時開催は<strong>カスタム開催日</strong>に登録する。<span class="why">カレンダー変更は必ずここで行い、口頭アナウンスに頼らない。提出画面の日付候補に即反映される。</span></li>
+    </ol>
+    <p>枠カードには次回開催日が3回分表示される。使わなくなった枠は「停止」にすれば提出先の候補から消える（過去の記録は残る）。</p>
+  </section>
+
+  <section id="admin">
+    <p class="eyebrow ok-c">Admin</p>
+    <h2>管理（SVのみ）</h2>
+
+    <h3>メンバーの承認とロール</h3>
+    <p>
+      新しい人がログインすると<span class="ui tab">メンバー</span>タブの「承認待ち」に現れるので<span class="ui">承認</span>を押し、
+      ロール（スーパーバイザー / リードアーティスト / コーディネーター / アーティスト）とセクションを設定する。
+      <strong>Discord ID</strong>欄にユーザーID（数字列）を入れると、その人宛の@メンション通知が有効になる。
+      辞めた人は<span class="ui">無効化</span>（データは消えない）。
+    </p>
+
+    <h3>案件の追加</h3>
+    <p>
+      <span class="ui tab">枠設定</span>タブ上部の「案件」カードで符号（例: <code>KAIJU</code>）と案件名を入れて追加。
+      ヘッダーのセレクタに現れる。納品が終わったら<span class="ui">終了にする</span>でセレクタから外れる（データは残る）。
+    </p>
+
+    <h3>Discord通知の設定（案件ごと）</h3>
+    <ol class="steps">
+      <li>Discordで案件のdailiesチャンネルを開き、チャンネル設定 → <strong>連携サービス</strong> → <strong>ウェブフックを作成</strong> → URLをコピー。</li>
+      <li>SiG_Dailiesでその案件を選んだ状態で、<span class="ui tab">枠設定</span>タブ最下部「Discord 通知」にURLを貼って<span class="ui">保存</span>。</li>
+      <li>テスト提出→判定で通知が届くか確認する。<span class="why">ノート追加・判定・セッション開始/終了が色付きカードで届く。案件ごとに別チャンネルを設定できる。</span></li>
+    </ol>
+  </section>
+
+  <section id="perm">
+    <p class="eyebrow">Permissions</p>
+    <h2>権限早見表</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>操作</th>
+            <th class="c">アーティスト</th>
+            <th class="c">コーディネーター</th>
+            <th class="c">リード</th>
+            <th class="c">SV</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th>提出・取下げ（自分の分）／ノート追加</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><th>リテイクのステータス更新（自分の担当）</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><th>セッション進行・判定・並べ替え</th><td class="n">—</td><td class="y">✓</td><td class="y">自枠</td><td class="y">✓</td></tr>
+          <tr><th>ノートのクローズ（他人の担当分）</th><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><th>枠の作成・スケジュール変更</th><td class="n">—</td><td class="y">✓</td><td class="y">自枠</td><td class="y">✓</td></tr>
+          <tr><th>案件の追加・Discord通知設定</th><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><th>メンバー承認・ロール変更</th><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="faq">
+    <p class="eyebrow">FAQ</p>
+    <h2>FAQ / 困ったとき</h2>
+    <dl class="faq">
+      <dt>ログインしたのに「承認待ち」のまま進まない</dt>
+      <dd>SVがまだ承認していない。DiscordでSVに連絡。承認されれば画面は自動で切り替わる。</dd>
+
+      <dt>提出画面で開催日の候補が出ない</dt>
+      <dd>その枠にスケジュールが設定されていない。枠のオーナー（Lead / SV）が枠設定タブで曜日かカスタム開催日を入れる必要がある。</dd>
+
+      <dt>Lead Approveを押したのにSVのキューに載らない</dt>
+      <dd>その枠に「Approve後の送り先SV枠」が未設定（レビュー画面に⚠が出ているはず）。枠設定で指定してから、対象バージョンをSV枠に手動で提出すればリカバリできる。</dd>
+
+      <dt>「パスをコピー」したのにRVで開けない</dt>
+      <dd>リモートの場合はVPNに接続してNASがマウントされているか確認。パス自体が古い（バージョンフォルダ移動など）場合は提出者に確認。</dd>
+
+      <dt>Discord通知が来ない</dt>
+      <dd>①その案件にWebhook URLが設定されているか（枠設定タブ最下部）②@メンションが来ないだけなら自分のDiscord IDが未登録（メンバータブ）。デモモードは仕様として送信しない。</dd>
+
+      <dt>間違えて判定を押した</dt>
+      <dd>キューのその行をクリックして戻り、正しい判定を押し直す。SV枠に誤送付された複製が残った場合はSV側のキューで取下げ…はできないため、SVかコーディネーターに削除を依頼（現状は管理者操作）。</dd>
+
+      <dt>間違えてセッションを終了した</dt>
+      <dd><span class="ui">再開</span>ボタンでLIVEに戻せる。</dd>
+
+      <dt>過去に同じ指摘が出ていないか確認したい</dt>
+      <dd>履歴タブでショットコード検索。全バージョンの判定とノートがLEAD/SV横断で時系列に出る。</dd>
+
+      <dt>操作を練習したい・新人に見せたい</dt>
+      <dd><code>https://sig-dailies.web.app/?demo</code> を開く。サンプルデータ入り・ログイン不要・何をしても本番に影響なし。画面上部のバーで視点（ロール）も切り替えられる。</dd>
+    </dl>
+  </section>
+
+  <footer>
+    SiG_Dailies MANUAL · v1.0 · 2026-09 · 制度の「なぜ」はハンドブックを参照。
+  </footer>
+</main>
+</body>
+</html>

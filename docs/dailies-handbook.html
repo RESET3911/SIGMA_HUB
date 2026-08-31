@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0e14'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' fill='%23d98a3c' text-anchor='middle'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
+<title>SiG_Dailies ハンドブック</title>
+<style>
+  /* ダークファースト: レビュールームの暗室を基調にする（bare :root = dark） */
+  :root {
+    --page: #0b0e14;
+    --panel: #141926;
+    --panel-hi: #1a2133;
+    --line: #253048;
+    --ink: #e9edf5;
+    --sub: #94a1ba;
+    --faint: #5e6a83;
+    --accent: #d98a3c;
+    --accent-dim: rgba(217, 138, 60, .14);
+    --ok: #3ddc97;
+    --retake: #ff8598;
+    --cbb: #eab94d;
+    --hold: #8b93a8;
+    --lead: #b3a9f7;
+    --chip-ok: rgba(61, 220, 151, .14);
+    --chip-retake: rgba(255, 133, 152, .14);
+    --chip-cbb: rgba(234, 185, 77, .14);
+    --chip-hold: rgba(139, 147, 168, .16);
+    --chip-lead: rgba(179, 169, 247, .14);
+    --chip-accent: rgba(217, 138, 60, .14);
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --page: #f2f4f9;
+      --panel: #ffffff;
+      --panel-hi: #e9edf5;
+      --line: #d5dbe8;
+      --ink: #1a2230;
+      --sub: #4c5a72;
+      --faint: #8a97ad;
+      --accent: #b25a17;
+      --accent-dim: rgba(178, 90, 23, .10);
+      --ok: #148f5c;
+      --retake: #c9455f;
+      --cbb: #9a7413;
+      --hold: #66718a;
+      --lead: #6a5cc9;
+      --chip-ok: rgba(20, 143, 92, .10);
+      --chip-retake: rgba(201, 69, 95, .10);
+      --chip-cbb: rgba(154, 116, 19, .12);
+      --chip-hold: rgba(102, 113, 138, .12);
+      --chip-lead: rgba(106, 92, 201, .10);
+      --chip-accent: rgba(178, 90, 23, .10);
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --page: #f2f4f9;
+    --panel: #ffffff;
+    --panel-hi: #e9edf5;
+    --line: #d5dbe8;
+    --ink: #1a2230;
+    --sub: #4c5a72;
+    --faint: #8a97ad;
+    --accent: #b25a17;
+    --accent-dim: rgba(178, 90, 23, .10);
+    --ok: #148f5c;
+    --retake: #c9455f;
+    --cbb: #9a7413;
+    --hold: #66718a;
+    --lead: #6a5cc9;
+    --chip-ok: rgba(20, 143, 92, .10);
+    --chip-retake: rgba(201, 69, 95, .10);
+    --chip-cbb: rgba(154, 116, 19, .12);
+    --chip-hold: rgba(102, 113, 138, .12);
+    --chip-lead: rgba(106, 92, 201, .10);
+    --chip-accent: rgba(178, 90, 23, .10);
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: "IBM Plex Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+    font-size: 15px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: "IBM Plex Mono", "IBM Plex Sans JP", monospace; }
+
+  main { max-width: 720px; margin: 0 auto; padding: 0 24px 96px; }
+
+  /* ===== ヘッダー ===== */
+  header {
+    padding: 72px 0 40px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 48px;
+  }
+  .slate {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    letter-spacing: .18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-family: "IBM Plex Mono", "IBM Plex Sans JP", monospace;
+    font-size: clamp(28px, 5.5vw, 40px);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: .02em;
+    margin: 0 0 16px;
+    text-wrap: balance;
+  }
+  .lede { color: var(--sub); margin: 0; max-width: 40em; }
+
+  /* ===== セクション ===== */
+  section { margin-bottom: 56px; }
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 6px;
+  }
+  h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 16px;
+    text-wrap: balance;
+  }
+  h3 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+  p { margin: 0 0 14px; }
+  strong { font-weight: 600; }
+  em { font-style: normal; color: var(--accent); font-weight: 600; }
+
+  /* ===== 2段階レビュー比較 ===== */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  @media (max-width: 560px) { .duo { grid-template-columns: 1fr; } }
+  .duo-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .duo-card h3 {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 15px;
+    letter-spacing: .08em;
+    margin: 0 0 4px;
+  }
+  .duo-card.lead h3 { color: var(--lead); }
+  .duo-card.sv h3 { color: var(--accent); }
+  .duo-card .tag { font-size: 12px; color: var(--faint); margin-bottom: 12px; }
+  .duo-card ul { margin: 0; padding: 0; list-style: none; }
+  .duo-card li {
+    padding: 7px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--sub);
+  }
+  .duo-card li b { color: var(--ink); font-weight: 600; }
+
+  /* ===== パイプライン図 ===== */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    margin: 16px 0;
+  }
+  .flow .st {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-weight: 600;
+  }
+  .flow .st.hi-lead { border-color: var(--lead); color: var(--lead); }
+  .flow .st.hi-sv { border-color: var(--accent); color: var(--accent); }
+  .flow .st.hi-ok { border-color: var(--ok); color: var(--ok); }
+  .flow .arr { color: var(--faint); }
+
+  /* ===== タイムライン ===== */
+  .timeline { margin: 24px 0 8px; padding: 0; list-style: none; }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 100px 16px 1fr;
+    gap: 0 16px;
+    position: relative;
+  }
+  .timeline .t {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    text-align: right;
+    padding-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timeline .rail { position: relative; }
+  .timeline .rail::before {
+    content: "";
+    position: absolute;
+    left: 50%; top: 10px; bottom: -10px;
+    width: 1px;
+    background: var(--line);
+  }
+  .timeline li:last-child .rail::before { display: none; }
+  .timeline .rail::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: 8px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    background: var(--page);
+    border: 2px solid var(--accent);
+  }
+  .timeline .body { padding-bottom: 26px; }
+  .timeline .body b { display: block; font-weight: 600; }
+  .timeline .body span { font-size: 13.5px; color: var(--sub); }
+
+  /* ===== 役割 ===== */
+  .roles { margin: 0; }
+  .roles dt {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: var(--accent);
+    margin-top: 18px;
+  }
+  .roles dd { margin: 4px 0 0; color: var(--sub); font-size: 14px; }
+
+  /* ===== 判定チップ ===== */
+  .chip {
+    display: inline-block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 6px;
+    letter-spacing: .05em;
+    vertical-align: 1px;
+    white-space: nowrap;
+  }
+  .chip.ok     { color: var(--ok);     background: var(--chip-ok); }
+  .chip.retake { color: var(--retake); background: var(--chip-retake); }
+  .chip.cbb    { color: var(--cbb);    background: var(--chip-cbb); }
+  .chip.hold   { color: var(--hold);   background: var(--chip-hold); }
+  .chip.lead   { color: var(--lead);   background: var(--chip-lead); }
+  .chip.sv     { color: var(--accent); background: var(--chip-accent); }
+
+  .verdicts { margin: 0; }
+  .verdicts > div {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .verdicts > div:last-child { border-bottom: 1px solid var(--line); }
+  .verdicts p { margin: 0; font-size: 14px; color: var(--sub); }
+  .verdicts p b { color: var(--ink); font-weight: 600; display: block; }
+
+  /* ===== ルールリスト・パネル ===== */
+  ul.rules { margin: 0 0 14px; padding-left: 0; list-style: none; }
+  ul.rules li {
+    position: relative;
+    padding: 8px 0 8px 22px;
+    border-top: 1px solid var(--line);
+  }
+  ul.rules li:last-child { border-bottom: 1px solid var(--line); }
+  ul.rules li::before {
+    content: "▸";
+    position: absolute;
+    left: 2px;
+    color: var(--accent);
+    font-size: 12px;
+    top: 11px;
+  }
+  .note {
+    background: var(--accent-dim);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  .note b { color: var(--accent); }
+
+  .good-bad { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  @media (max-width: 560px) { .good-bad { grid-template-columns: 1fr; } }
+  .good-bad figure {
+    margin: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .good-bad figcaption {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    margin-bottom: 6px;
+  }
+  .good-bad .good figcaption { color: var(--ok); }
+  .good-bad .bad figcaption { color: var(--retake); }
+  .good-bad blockquote { margin: 0; font-size: 13.5px; color: var(--sub); }
+
+  /* ===== ツール対応表 ===== */
+  .tool-map { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+  .tool-map th, .tool-map td {
+    text-align: left;
+    padding: 10px 12px 10px 0;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .tool-map tr:last-child td { border-bottom: 1px solid var(--line); }
+  .tool-map th {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+    width: 96px;
+  }
+  .tool-map td { color: var(--sub); }
+  .table-wrap { overflow-x: auto; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    font-size: 12.5px;
+    color: var(--faint);
+    font-family: "IBM Plex Mono", monospace;
+    letter-spacing: .06em;
+  }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    header { animation: rise .5s cubic-bezier(.2,.8,.3,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  }
+
+  /* ===== 印刷 / PDF（常にライトパレットで出力） ===== */
+  @page { margin: 14mm; }
+  @media print {
+    :root {
+      --page: #ffffff; --panel: #f5f6fa; --panel-hi: #eceef4; --line: #d5dbe8;
+      --ink: #1a2230; --sub: #4c5a72; --faint: #8a97ad;
+      --accent: #b25a17; --accent-dim: rgba(178, 90, 23, .10);
+      --ok: #148f5c; --retake: #c9455f; --cbb: #9a7413; --hold: #66718a; --lead: #6a5cc9;
+      --chip-ok: rgba(20, 143, 92, .10); --chip-retake: rgba(201, 69, 95, .10);
+      --chip-cbb: rgba(154, 116, 19, .12); --chip-hold: rgba(102, 113, 138, .12);
+      --chip-lead: rgba(106, 92, 201, .10); --chip-accent: rgba(178, 90, 23, .10);
+    }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    header { padding-top: 4mm; animation: none; }
+    main { max-width: none; padding: 0; }
+    h2, h3 { break-after: avoid; }
+    section { margin-bottom: 36px; }
+    .duo-card, .note, .good-bad figure, ul.rules li, .verdicts > div, tr, .timeline li { break-inside: avoid; }
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<main>
+  <header>
+    <p class="slate">VFX Team · Review Protocol · v2.0</p>
+    <h1>SiG_Dailies<br>ハンドブック</h1>
+    <p class="lede">
+      <dt></dt>レビューは <strong>Lead Dailies → SV Dailies</strong> の2段階。
+      <dt>開催日はLeadやSVのチェック枠ごとに設定する。
+    </p>
+  </header>
+
+  <section>
+    <p class="eyebrow">Purpose</p>
+    <h2>なぜやるのか</h2>
+    <p>
+      レビュー制度の目的は3つ。
+      <dt><strong>①手戻りの最小化</strong> — 完成してから方向違いが発覚するのは避ける。早く・頻繁に見せるほど傷は浅い。
+      <dt><strong>②判断の記録</strong> — 「誰が・いつ・何を・なぜ」決めたかをノートとして残し、言った言わないを消す。
+      <dt><strong>③目線の統一</strong> — リモート主体のSiGMaが同じ絵を見て同じ基準を共有する、数少ない機会にする。
+    </p>
+    <div class="note">
+      <b>大原則:</b> 
+      <br>レビューは作品を良くするための場であって、人を評価する場ではない。
+      <br>指摘はすべてショットに向ける。
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Pipeline</p>
+    <h2>レビューは2段階</h2>
+    <div class="flow" role="img" aria-label="提出からLead Dailies、Lead Approve、SV Dailies、Final Approveへの流れ">
+      <span class="st">提出</span><span class="arr">→</span>
+      <span class="st hi-lead">LEAD DAILIES</span><span class="arr">→</span>
+      <span class="st">Lead Approve</span><span class="arr">→</span>
+      <span class="st hi-sv">SV DAILIES</span><span class="arr">→</span>
+      <span class="st hi-ok">Final Approve</span>
+    </div>
+    <p>
+      大量のショットがある長編案件ではSVが全ショットを毎回見るのはお互いに時間のロスが発生する。
+      <br>まず<strong>各SequenceのLead Artist</strong>が一次レビューで品質を引き上げ、
+      <br><em>Lead Approveが出たバージョンだけがSV Dailiesに進む</em>。
+    </p>
+    <div class="duo">
+      <div class="duo-card lead">
+        <h3>LEAD DAILIES</h3>
+        <p class="tag">一次レビュー — Sequenceごと・Lead主催</p>
+        <ul>
+          <li>レビューする人: <b>各SequenceのLead Artist</b></li>
+          <li>対象: そのSequenceの提出バージョン</li>
+          <li>Lead Approve / CBB 
+            <br>→ <b>SV枠のキューに自動で積まれる</b></li>
+          <li>リテイクはこの枠内で往復して品質を上げる</li>
+          <li>1件 <b>2–3分</b>。伸びたら個別へ切り出す</li>
+        </ul>
+      </div>
+      <div class="duo-card sv">
+        <h3>SV DAILIES</h3>
+        <p class="tag">最終レビュー — スーパーバイザー主催</p>
+        <ul>
+          <li>レビューする人: <b>スーパーバイザー</b></li>
+          <li>対象: <b>Lead承認済</b>のバージョンのみ</li>
+          <li>Final Approve = 後工程/クライアントレビューへ</li>
+          <li>作品全体のルック統一の場でもある</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Schedule</p>
+    <h2>開催日はLead / SVの枠ごとに決める</h2>
+    <p>
+      Dailiesは全社一律の毎日開催ではない。<strong>LeadやSVごとの「枠」</strong>が単位で、
+      それぞれのオーナーが自分の枠に<em>開催曜日・時刻・カスタム開催日・休止日</em>を設定する
+      （例: SEQ010 Lead Dailiesは月・木 10:00、SV Dailiesは水 15:00 + 納品前だけ臨時開催）。
+    </p>
+    <ul class="rules">
+      <li><strong>枠のスケジュールはオーナーが管理する。</strong>変更はツールの「枠設定」で行い、口頭アナウンスに頼らない。</li>
+      <li><strong>提出先は「枠 × 開催日」。</strong>提出画面には次回開催日から順に候補が出る。締切に間に合わなければ次の回へ。</li>
+      <li><strong>祝日・休止は休止日に登録。</strong>臨時開催はカスタム開催日に登録。カレンダーが常にツールと一致している状態を保つ。</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">Session Timeline</p>
+    <h2>開催日の流れ</h2>
+    <p>時刻は枠ごとに違うため、開催時刻を基準にした相対ルールで揃える。</p>
+    <ul class="timeline">
+      <li>
+        <span class="t mono">1時間前</span>
+        <span class="rail"></span>
+        <div class="body">
+          <b>提出締切（カットオフ）</b>
+          <span>「提出」タブから枠と開催日を選んで登録。
+            <br>ショット・バージョン・<strong>NAS上のメディアパス</strong>・作業内容・<strong>見てほしい点</strong>を必ず書く。
+            <br>締切後の提出は基本的に次回扱い。</span>
+        </div>
+      </li>
+      <li>
+        <span class="t mono">開催直前</span>
+        <span class="rail"></span>
+        <div class="body">
+          <b>枠のオーナーがキューを整理</b>
+          <span>納期が近い順・同シーケンスをまとめる等でレビュー順を並べ替えておく。</span>
+        </div>
+      </li>
+      <li>
+        <span class="t mono">開催時刻</span>
+        <span class="rail"></span>
+        <div class="body">
+          <b>セッション開始（Meet + ツール「レビュー」タブ）</b>
+          <span>オーナーが「セッション開始」。
+            <br>現在レビュー中のアイテムは参加者全員の画面にリアルタイム同期。
+            <br>レビュー → ノート入力 → 判定、で次へ。
+            <br>Lead ApproveのアイテムはSV枠のキューに自動で積まれる。</span>
+        </div>
+      </li>
+      <li>
+        <span class="t mono">終了後</span>
+        <span class="rail"></span>
+        <div class="body">
+          <b>ノート＝リテイク項目として即共有</b>
+          <span>入力した瞬間から各担当者の「リテイク」タブに載り、<strong>Discordにも自動通知</strong>される。
+            <br>議事録の転記作業は存在しない。作業者は非同期でノートとメディアを確認。</span>
+        </div>
+      </li>
+      <li>
+        <span class="t mono">次回まで</span>
+        <span class="rail"></span>
+        <div class="body">
+          <b>リテイク消化 → 新バージョン提出 → ループ</b>
+          <span>担当者はノートを「着手」→「修正済」に進め、修正版を次回の枠に提出。
+            <br>提出すると「修正済」ノートは自動でクローズされる。</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">Roles</p>
+    <h2>役割分担</h2>
+    <p>会議が延びる・ノートが残らない・順番が混乱する — レビューの失敗は
+      <br><em>役割の欠員から起きる。</em></p>
+    <dl class="roles">
+      <dt>SUPERVISOR — スーパーバイザー</dt>
+      <dd>SV Dailiesの主催と最終判定（Final Approve）の責任者。作品全体のルックを統一する。
+        <br>判定に迷ったら保留にして個別レビューに切り出し、Dailiesを止めない。</dd>
+      <dt>LEAD ARTIST — リードアーティスト</dt>
+      <dd>担当Sequenceの一次レビューと判定（Lead Approve）の責任者。
+        <br>自分のLead枠のスケジュールとキューを管理する。
+        <br><strong>最初の品質ゲート。</strong></dd>
+      <dt>COORDINATOR — コーディネーター</dt>
+      <dd>進行の補助役。キュー整理・タイムキープ（1件2–3分）・議論が伸びたら「個別で」と切る係。
+        <br>枠設定の整備、放置リテイクの追跡も担う。</dd>
+      <dt>ARTIST — アーティスト</dt>
+      <dd>締切までに提出し、「見てほしい点」を必ず書く。
+        <br>自分のショットの講評中は口頭補足OK！</dd>
+    </dl>
+  </section>
+
+  <section>
+    <p class="eyebrow">Verdicts</p>
+    <h2>判定基準</h2>
+    <p>Dailiesでは全アイテムに必ず判定を出す。「なんとなく流す」を無くすことが目的なので、迷ったら保留でよい。判定の意味は両ステージ共通で、Approveだけ効果が違う。</p>
+    <div class="verdicts">
+      <div>
+        <span class="chip ok">Approve</span>
+        <p><b>Lead枠なら「Lead Approve」= SV Dailiesへ上昇。
+          <br>SV枠なら「Final Approve」= クライアントレビューへ</b>Lead Approveは「自分のSequenceの品質基準を満たした」という署名。
+          <br>SVで戻された場合、軽微な修正はSV枠へ直接再提出してよい。
+          <br>方向性に関わる修正はLead枠を経由して提出する。</p>
+      </div>
+      <div>
+        <span class="chip retake">リテイク</span>
+        <p><b>修正して同じ枠に再提出</b>MUSTノートが1件でも付いたら原則リテイク。
+          <br>何を直すかはすべてノートに残っているのが前提（口頭だけの指示は禁止）。</p>
+      </div>
+      <div>
+        <span class="chip cbb">CBB</span>
+        <p><b>Could Be Better — 進行可。直せればなお良い</b>SHOULD / NICEノートのみの状態。
+          <br>Lead枠のCBBは進行可としてSV Dailiesにも送られる。
+          <br>余裕ができたら戻ってくる候補リストとしても機能する。</p>
+      </div>
+      <div>
+        <span class="chip hold">保留</span>
+        <p><b>この場で判定できない</b>素材待ち・クライアント確認待ち・議論が長引く場合。
+          <br>保留にしたアイテムは<strong>同じ枠の次回開催に自動で持ち越される</strong>ので、忘れられることはない。必ず「誰が・何を確認するか」をノートに残してから次へ進む。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Notes</p>
+    <h2>ノートの書き方</h2>
+    <p>ノートはそのままリテイク項目になり、担当者への作業指示として一人歩きする。
+      <br>書いた本人がいなくても実行できる粒度で書く。</p>
+    <ul class="rules">
+      <li><strong>1ノート1指摘。</strong>複数の指摘をまとめて1本にしない — 消化状況が追えなくなる。</li>
+      <li><strong>場所を特定する。</strong>フレーム番号・画面内の位置・要素名を入れる。</li>
+      <li><strong>優先度を必ず付ける。</strong><span class="chip retake">MUST</span> 直さないと出せない / <span class="chip cbb">SHOULD</span> 直すべき / <span class="chip hold">NICE</span> 余裕があれば。</li>
+      <li><strong>担当者を明示する。</strong>デフォルトは提出者。別セクションへの依頼はその場で担当を切り替える。</li>
+    </ul>
+    <div class="good-bad">
+      <figure class="bad">
+        <figcaption>BAD</figcaption>
+        <blockquote>「爆発まわりもうちょっと何とかしたい。
+          <br>全体的に馴染んでない気がする」</blockquote>
+      </figure>
+      <figure class="good">
+        <figcaption>GOOD</figcaption>
+        <blockquote>「120–140F 爆発の黒煙、背景より彩度が高く浮いている。BGのガンマに寄せる（MUST）」</blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Retake Lifecycle</p>
+    <h2>リテイクのライフサイクル</h2>
+    <div class="flow" role="img" aria-label="未着手から着手、修正済、クローズへの流れ">
+      <span class="st">未着手</span><span class="arr">→</span>
+      <span class="st">作業中</span><span class="arr">→</span>
+      <span class="st">修正済</span><span class="arr">→</span>
+      <span class="st">クローズ</span>
+    </div>
+    <ul class="rules">
+      <li>ステータスを進めるのは<strong>担当者本人</strong>。「修正済」= 新バージョンに反映済みで再提出待ち、の意味。</li>
+      <li>新バージョンを提出すると、そのショットの「修正済」ノートは<strong>自動でクローズ</strong>される。</li>
+      <li>MUSTのリテイクが3営業日動いていなければ、コーディネーターが状況を確認する。</li>
+      <li>対応しない判断をしたノートは、Lead / SVが理由を添えてクローズする（黙殺しない）。</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">Ground Rules</p>
+    <h2>グラウンドルール</h2>
+    <ul class="rules">
+      <li><strong>時間厳守。</strong>開催時刻に始めて45分以内に終える。伸びた議論は個別レビューに切り出す。</li>
+      <li><strong>批評はショットに、敬意は人に。</strong>「なぜこうしたの?」ではなく「ここをこうしたい」で話す。</li>
+      <li><strong>見てほしい点のない提出はしない。</strong>レビューする側の時間を最も節約するのは提出者の一文。</li>
+      <li><strong>新規バージョンの初回レビューは必ずLead枠から。</strong>SVリテイクの軽微修正のみSV枠へ直接再提出可。急ぎはLeadに相談して臨時開催（カスタム開催日）で拾う。</li>
+      <li><strong></strong>判定とノートはすべてツールに残る。</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">Tool Map</p>
+    <h2>ツールとの対応</h2>
+    <p>この制度は専用ツール <span class="mono" style="color:var(--accent); font-weight:600">SiG_Dailies</span>（Googleアカウントでログイン・承認制）で運用する。</p>
+    <div class="table-wrap">
+      <table class="tool-map">
+        <tr><th>提出</th><td>枠と開催日を選んでバージョンを登録。
+          <br>メディアはNASのパスで共有（ツールの「パスをコピー」→RV等で再生）</td></tr>
+        <tr><th>レビュー</th><td>セッション進行画面。現在レビュー中のアイテムが全員に同期。
+          <br>ノート入力と判定はここで完結。
+          <br>Lead Approve / CBBでSV枠へ自動送り、保留は次回へ自動持ち越し</td></tr>
+        <tr><th>リテイク</th><td>自分の担当ノート一覧。ステータス更新（着手 / 修正済）は毎日ここで行う</td></tr>
+        <tr><th>ボード</th><td>案件全体のショット×ステータス一覧・担当者別オープンノート・週間Approve数</td></tr>
+        <tr><th>履歴</th><td>ショットコード検索でバージョン履歴と過去ノートをLEAD/SV両ステージ横断で遡る</td></tr>
+        <tr><th>枠設定</th><td>Lead / SVが自分のDailies枠を管理: 開催曜日・時刻・カスタム開催日・休止日・送り先。案件の追加とDiscord通知設定もここ</td></tr>
+        <tr><th>メンバー</th><td>スーパーバイザーのみ。新メンバーの承認・ロール（SV / Lead / コーディネーター / アーティスト）設定</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    SiG_Dailies HANDBOOK · v2.0 · 2026-08 · 運用しながら改訂する。改訂の提案は各LeadからSVへ。
+  </footer>
+</main>
+</body>
+</html>
